@@ -1,0 +1,1 @@
+Evidence (local gpg): keyring pkg sig made 2026-12-01 by subkey 415B6145...2C146C01A952AC0F = Good signature under keyring-pkg keys; base-3 and linux-firmware-20261124 pkg sigs also Good under same. Subkey/master expiry 2026-12-31 — a renewed archlinux32-keyring will be needed before then or Required verification fails repo-wide.
