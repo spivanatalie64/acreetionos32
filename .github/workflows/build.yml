@@ -33,12 +33,17 @@ jobs:
           pacman-key --init
           # Bootstrap-download only: archlinux32-keyring cannot be
           # signature-verified before its own keys exist, so install it
-          # with a scratch copy of the profile pacman.conf with SigLevel
-          # relaxed for this one transaction. Pacman fails over across
-          # all profile servers automatically — a single mirror
-          # (mirror.archlinux32.org) was unreachable from the runner in
-          # run 49370636974. The profile pacman.conf keeps Required.
-          sed 's/^SigLevel = Required.*/SigLevel = Optional DatabaseOptional/' pacman.conf > /tmp/bootstrap-pacman.conf
+          # with a scratch copy of the profile pacman.conf with package
+          # signatures off for this one transaction. Optional still
+          # verifies when a signature exists, and verification against
+          # the keyserver-imported (stale, expired) key binding rejects
+          # the package — the renewed binding travels inside the keyring
+          # package itself and verifies good once populated (run
+          # 49372039522). Pacman fails over across all profile servers
+          # automatically — a single mirror (mirror.archlinux32.org)
+          # was unreachable from the runner in run 49370636974. The
+          # profile pacman.conf keeps Required for the actual build.
+          sed 's/^SigLevel = Required.*/SigLevel = Never DatabaseOptional/' pacman.conf > /tmp/bootstrap-pacman.conf
           pacman --config /tmp/bootstrap-pacman.conf -Sy --noconfirm archlinux32-keyring
           pacman-key --populate archlinux32
       - name: Build ISO
