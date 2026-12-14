@@ -1,5 +1,34 @@
-## AcreetionOS — Arch mirrorlist
-Server = https://geo.mirror.pkgbuild.com/$repo/os/$arch
-Server = https://mirror.rackspace.com/archlinux/$repo/os/$arch
-Server = https://mirrors.kernel.org/archlinux/$repo/os/$arch
-Server = https://mirror.umd.edu/archlinux/$repo/os/$arch
+##
+## Arch Linux 32 repository mirrorlist for i686
+## Source: https://www.archlinux32.org/mirrorlist/?country=all&protocol=https
+## (https only; mirrors that did not answer when last synced are omitted)
+## Keep in sync with the Server lines in the build-time pacman.conf.
+## Upstream Arch mirrors carry no i686 repos (dropped 2017) — do not
+## point this file at them.
+##
+
+## Germany (canonical upstream mirror first)
+Server = https://mirror.archlinux32.org/$arch/$repo
+Server = https://de.mirror.archlinux32.org/$arch/$repo
+
+## Switzerland
+Server = https://archlinux32.andreasbaumann.cc/$arch/$repo
+
+## United States
+Server = https://mirror.clarkson.edu/archlinux32/$arch/$repo
+Server = https://mirror.math.princeton.edu/pub/archlinux32/$arch/$repo
+
+## Canada
+Server = https://mirror.franscorack.com/arch32/$arch/$repo
+
+## Brazil
+Server = https://mirror.ufscar.br/archlinux32/$arch/$repo
+
+## Belarus
+Server = https://mirror.datacenter.by/pub/archlinux32/$arch/$repo
+
+## Poland
+Server = https://mirror.juniorjpdj.pl/archlinux32/$arch/$repo
+
+## Russia
+Server = https://mirror.yandex.ru/archlinux32/$arch/$repo

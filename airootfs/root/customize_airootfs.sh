@@ -4,6 +4,27 @@ set -e
 echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen
 locale-gen
 ln -sf /usr/share/zoneinfo/UTC /etc/localtime
+# pacstrap copies the build HOST's /etc/pacman.d/mirrorlist into the target
+# by default; on an x86_64 build host that is the upstream x86_64 list,
+# which has no i686 repos. Rewrite it with the Arch Linux 32 servers
+# (same list as airootfs/etc/pacman.d/mirrorlist and pacman.conf) so the
+# live/installed system can actually reach its repositories.
+cat > /etc/pacman.d/mirrorlist <<- 'MIRRORLIST_EOF'
+##
+## Arch Linux 32 repository mirrorlist for i686
+## Source: https://www.archlinux32.org/mirrorlist/?country=all&protocol=https
+##
+Server = https://mirror.archlinux32.org/$arch/$repo
+Server = https://de.mirror.archlinux32.org/$arch/$repo
+Server = https://archlinux32.andreasbaumann.cc/$arch/$repo
+Server = https://mirror.clarkson.edu/archlinux32/$arch/$repo
+Server = https://mirror.math.princeton.edu/pub/archlinux32/$arch/$repo
+Server = https://mirror.franscorack.com/arch32/$arch/$repo
+Server = https://mirror.ufscar.br/archlinux32/$arch/$repo
+Server = https://mirror.datacenter.by/pub/archlinux32/$arch/$repo
+Server = https://mirror.juniorjpdj.pl/archlinux32/$arch/$repo
+Server = https://mirror.yandex.ru/archlinux32/$arch/$repo
+MIRRORLIST_EOF
 for svc in NetworkManager.service sshd.service choose-mirror.service \
            pacman-init.service reflector.service chronyd.service; do
   if [ -e "/usr/lib/systemd/system/$svc" ] || [ -e "/etc/systemd/system/$svc" ]; then
