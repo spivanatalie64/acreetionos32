@@ -15,6 +15,7 @@ keyring — an x86_64 host is fine, the keyring package is `arch=any`):
 ```bash
 # download the current archlinux32-keyring-*-any.pkg.tar.zst from
 # https://mirror.archlinux32.org/i686/core/ , then:
+sudo pacman-key --init   # skip if the keyring was already initialised
 sudo pacman -U ./archlinux32-keyring-*-any.pkg.tar.zst
 sudo pacman-key --populate archlinux32
 ./build.sh
@@ -23,10 +24,9 @@ sudo pacman-key --populate archlinux32
 ISO lands in `./ISO/`. CI builds weekly and on push, then publishes a GitHub
 release with the ISO asset.
 
-> **Known issue:** Cinnamon currently does not resolve against Arch Linux 32
-> `extra` (`tracker3-miners` needs `libtracker-sparql-3.0.so`, which nothing
-> provides since the tinysparql rename). The build fails at pacstrap until
-> the desktop stack is switched or upstream fixes the rename. See issue #8.
+> **Desktop:** XFCE. Cinnamon was dropped because it no longer resolves
+> against Arch Linux 32 (`tracker3-miners` needs a soname nothing provides
+> since the tinysparql rename) — see issue #12.
 
 ## Layout
 

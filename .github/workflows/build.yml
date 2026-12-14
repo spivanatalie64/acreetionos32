@@ -21,18 +21,31 @@ jobs:
         run: |
           pacman -Sy --noconfirm archlinux-keyring
           pacman -S --noconfirm --needed archiso squashfs-tools dosfstools erofs-utils mtools xorriso libarchive grub edk2-shell git github-cli
+      - uses: actions/checkout@v4
       - name: Import Arch Linux 32 keyring
         # mkarchiso/pacstrap verifies the i686 packages against the HOST
         # keyring (and copies it into the target), so the archlinux32 keys
-        # must be populated on this x86_64 host before building. The keyring
-        # package is arch=any; fetch the current build from a mirror and
-        # install it directly — no i686 repo is configured on the host.
+        # must be populated on this x86_64 host before building.
         run: |
-          KEYRING_PKG="$(curl -fsSL https://mirror.archlinux32.org/i686/core/ | grep -oE 'archlinux32-keyring-[0-9][^"]+-any\.pkg\.tar\.zst' | sort -uV | tail -n 1)"
-          curl -fsSL -o "/tmp/${KEYRING_PKG}" "https://mirror.archlinux32.org/i686/core/${KEYRING_PKG}"
-          pacman -U --noconfirm "/tmp/${KEYRING_PKG}"
+          # Fresh container keyring has no local secret key; --populate
+          # locally-signs imported keys and fails without one (run
+          # 49370205295). --init creates it.
+          pacman-key --init
+          # Bootstrap-download only: archlinux32-keyring cannot be
+          # signature-verified before its own keys exist, so install it
+          # with a scratch copy of the profile pacman.conf with package
+          # signatures off for this one transaction. Optional still
+          # verifies when a signature exists, and verification against
+          # the keyserver-imported (stale, expired) key binding rejects
+          # the package — the renewed binding travels inside the keyring
+          # package itself and verifies good once populated (run
+          # 49372039522). Pacman fails over across all profile servers
+          # automatically — a single mirror (mirror.archlinux32.org)
+          # was unreachable from the runner in run 49370636974. The
+          # profile pacman.conf keeps Required for the actual build.
+          sed 's/^SigLevel = Required.*/SigLevel = Never DatabaseOptional/' pacman.conf > /tmp/bootstrap-pacman.conf
+          pacman --config /tmp/bootstrap-pacman.conf -Sy --noconfirm archlinux32-keyring
           pacman-key --populate archlinux32
-      - uses: actions/checkout@v4
       - name: Build ISO
         run: |
           chmod +x build.sh
@@ -43,11 +56,16 @@ jobs:
             [ -f "$f" ] || continue
             sha256sum "$f" >> SHA256SUMS
           done
+      # build.sh deliberately masks mkarchiso's exit code (mkarchiso can
+      # exit non-zero after a valid ISO), so artifact presence is the
+      # real success gate — fail the job when no ISO was produced
+      # instead of warning and reporting green (run 49372654822).
       - name: Upload ISO
         uses: actions/upload-artifact@v4
         with:
           name: AcreetionOS-32
           path: ./ISO/*.iso
+          if-no-files-found: error
           retention-days: 7
       - name: Publish Release
         if: github.event_name != 'pull_request'

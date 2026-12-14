@@ -20,25 +20,67 @@ mkinitcpio-busybox
 mkinitcpio-systemd-tool
 networkmanager
 network-manager-applet
-cinnamon
-cinnamon-translations
+# XFCE instead of Cinnamon: Cinnamon is uninstallable on Arch Linux 32
+# (tracker3-miners needs libtracker-sparql-3.0.so, unprovided since the
+# tinysparql rename — see issue #12). This component set resolves clean.
+xfce4-session
+xfwm4
+xfce4-panel
+xfdesktop
+xfce4-settings
+xfce4-terminal
+thunar
+thunar-volman
+tumbler
+mousepad
+xfce4-screenshooter
+xfce4-power-manager
+xfce4-notifyd
+xfce4-appfinder
+xfce4-taskmanager
+ristretto
+xfce4-pulseaudio-plugin
+# Thunar does not depend on these itself; without them trash, volumes and
+# remote shares in the file manager do nothing.
+gvfs
+udisks2
 xorg-server
 xorg-xinit
+# Video/input drivers: xorg-server pulls in no video driver itself, and
+# old hardware is the point of this edition. vesa/fbdev are the fallbacks
+# when nothing accelerated matches.
+xf86-video-vesa
+xf86-video-fbdev
+xf86-video-intel
+xf86-video-amdgpu
+xf86-video-ati
+xf86-video-nouveau
+xf86-input-libinput
 nano
 sudo
-gnome-terminal
 gparted
 os-prober
-ntp
+# chrony, not ntp: customize_airootfs.sh enables chronyd.service (verified
+# to exist only when chrony is installed), and upstream ntp is unmaintained.
+chrony
 openssh
 git
 wget
 curl
-firefox
+# midori, not firefox: firefox (and chromium) pull ffmpeg, whose
+# librav1e.so=0-32 dep nothing satisfies on Arch Linux 32 (rav1e provides
+# librav1e.so=0.7-32). Midori is the only lightweight browser whose full
+# dependency closure resolves via pacman today — verified with pacman -Sp
+# on the whole list (issue #12).
+midori
 python
 alsa-utils
 pipewire-pulse
-wireplumber
+# pipewire-media-session, not wireplumber: wireplumber pulls lua, which
+# file-conflicts with lua54 (arriving via libinput from xorg-server) —
+# both ship /usr/bin/lua5.4 on Arch Linux 32 and neither declares the
+# conflict, so pacstrap aborts. The media-session manager needs no lua.
+pipewire-media-session
 pavucontrol
 lightdm
 lightdm-gtk-greeter
