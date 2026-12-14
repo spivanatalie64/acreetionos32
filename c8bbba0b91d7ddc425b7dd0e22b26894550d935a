@@ -1,0 +1,1 @@
+Why: core.autocrlf=true converted LF blobs to CRLF on checkout, breaking bash/pacman parsing of every script locally (verified with bash -n). eol=lf in .gitattributes overrides autocrlf for this repo on any OS.
