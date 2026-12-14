@@ -56,11 +56,16 @@ jobs:
             [ -f "$f" ] || continue
             sha256sum "$f" >> SHA256SUMS
           done
+      # build.sh deliberately masks mkarchiso's exit code (mkarchiso can
+      # exit non-zero after a valid ISO), so artifact presence is the
+      # real success gate — fail the job when no ISO was produced
+      # instead of warning and reporting green (run 49372654822).
       - name: Upload ISO
         uses: actions/upload-artifact@v4
         with:
           name: AcreetionOS-32
           path: ./ISO/*.iso
+          if-no-files-found: error
           retention-days: 7
       - name: Publish Release
         if: github.event_name != 'pull_request'
