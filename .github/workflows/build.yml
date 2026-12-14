@@ -21,22 +21,26 @@ jobs:
         run: |
           pacman -Sy --noconfirm archlinux-keyring
           pacman -S --noconfirm --needed archiso squashfs-tools dosfstools erofs-utils mtools xorriso libarchive grub edk2-shell git github-cli
+      - uses: actions/checkout@v4
       - name: Import Arch Linux 32 keyring
         # mkarchiso/pacstrap verifies the i686 packages against the HOST
         # keyring (and copies it into the target), so the archlinux32 keys
-        # must be populated on this x86_64 host before building. The keyring
-        # package is arch=any; fetch the current build from a mirror and
-        # install it directly — no i686 repo is configured on the host.
+        # must be populated on this x86_64 host before building.
         run: |
           # Fresh container keyring has no local secret key; --populate
           # locally-signs imported keys and fails without one (run
           # 49370205295). --init creates it.
           pacman-key --init
-          KEYRING_PKG="$(curl -fsSL https://mirror.archlinux32.org/i686/core/ | grep -oE 'archlinux32-keyring-[0-9][^"]+-any\.pkg\.tar\.zst' | sort -uV | tail -n 1)"
-          curl -fsSL -o "/tmp/${KEYRING_PKG}" "https://mirror.archlinux32.org/i686/core/${KEYRING_PKG}"
-          pacman -U --noconfirm "/tmp/${KEYRING_PKG}"
+          # Bootstrap-download only: archlinux32-keyring cannot be
+          # signature-verified before its own keys exist, so install it
+          # with a scratch copy of the profile pacman.conf with SigLevel
+          # relaxed for this one transaction. Pacman fails over across
+          # all profile servers automatically — a single mirror
+          # (mirror.archlinux32.org) was unreachable from the runner in
+          # run 49370636974. The profile pacman.conf keeps Required.
+          sed 's/^SigLevel = Required.*/SigLevel = Optional DatabaseOptional/' pacman.conf > /tmp/bootstrap-pacman.conf
+          pacman --config /tmp/bootstrap-pacman.conf -Sy --noconfirm archlinux32-keyring
           pacman-key --populate archlinux32
-      - uses: actions/checkout@v4
       - name: Build ISO
         run: |
           chmod +x build.sh
