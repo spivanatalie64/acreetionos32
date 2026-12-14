@@ -15,6 +15,7 @@ keyring — an x86_64 host is fine, the keyring package is `arch=any`):
 ```bash
 # download the current archlinux32-keyring-*-any.pkg.tar.zst from
 # https://mirror.archlinux32.org/i686/core/ , then:
+sudo pacman-key --init   # skip if the keyring was already initialised
 sudo pacman -U ./archlinux32-keyring-*-any.pkg.tar.zst
 sudo pacman-key --populate archlinux32
 ./build.sh

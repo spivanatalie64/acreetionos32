@@ -14,6 +14,7 @@ if [ ! -f /usr/share/pacman/keyrings/archlinux32.gpg ]; then
   echo "  ! Arch Linux 32 keyring is not installed on this host." >&2
   echo "    Download the current archlinux32-keyring-*-any.pkg.tar.zst from" >&2
   echo "    https://mirror.archlinux32.org/i686/core/ , then run:" >&2
+  echo "      sudo pacman-key --init   # skip if the keyring was already initialised" >&2
   echo "      sudo pacman -U ./archlinux32-keyring-*-any.pkg.tar.zst" >&2
   echo "      sudo pacman-key --populate archlinux32" >&2
   exit 1

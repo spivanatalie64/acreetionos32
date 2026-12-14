@@ -28,6 +28,10 @@ jobs:
         # package is arch=any; fetch the current build from a mirror and
         # install it directly — no i686 repo is configured on the host.
         run: |
+          # Fresh container keyring has no local secret key; --populate
+          # locally-signs imported keys and fails without one (run
+          # 49370205295). --init creates it.
+          pacman-key --init
           KEYRING_PKG="$(curl -fsSL https://mirror.archlinux32.org/i686/core/ | grep -oE 'archlinux32-keyring-[0-9][^"]+-any\.pkg\.tar\.zst' | sort -uV | tail -n 1)"
           curl -fsSL -o "/tmp/${KEYRING_PKG}" "https://mirror.archlinux32.org/i686/core/${KEYRING_PKG}"
           pacman -U --noconfirm "/tmp/${KEYRING_PKG}"
