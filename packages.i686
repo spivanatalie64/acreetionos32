@@ -76,7 +76,11 @@ midori
 python
 alsa-utils
 pipewire-pulse
-wireplumber
+# pipewire-media-session, not wireplumber: wireplumber pulls lua, which
+# file-conflicts with lua54 (arriving via libinput from xorg-server) —
+# both ship /usr/bin/lua5.4 on Arch Linux 32 and neither declares the
+# conflict, so pacstrap aborts. The media-session manager needs no lua.
+pipewire-media-session
 pavucontrol
 lightdm
 lightdm-gtk-greeter
