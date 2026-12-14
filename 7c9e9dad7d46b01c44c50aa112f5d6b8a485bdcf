@@ -1,0 +1,1 @@
+Why: observed failure in GH run 49370205295 (Import Arch Linux 32 keyring step, exit 1 at pacman -U post_install populate). The error message itself prescribes pacman-key --init. This fix commit rides the stacked xfce branch even though it patches a PR #9 file, so merge order #9 then #13 keeps history linear.
