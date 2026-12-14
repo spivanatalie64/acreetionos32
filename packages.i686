@@ -1,6 +1,13 @@
-# AcreetionOS 32 — static package list (verified against Arch repos)
+# AcreetionOS 32 — static package list (verified against Arch Linux 32 repos:
+# core/extra/community at https://www.archlinux32.org/mirrorlist/?country=all&protocol=https)
 base
 base-devel
+# Keyrings: pacman is SigLevel=Required; the archlinux32 builders' keys
+# (archlinux32-keyring) plus upstream Arch keys (archlinux-keyring, for
+# upstream-signed "any" packages) are required for in-system pacman to
+# verify anything at all.
+archlinux32-keyring
+archlinux-keyring
 linux
 linux-firmware
 grub

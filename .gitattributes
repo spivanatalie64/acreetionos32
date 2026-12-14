@@ -1,0 +1,8 @@
+# Shell scripts and configs are parsed by Linux tools (bash, pacman,
+# mkarchiso) that break on CRLF — e.g. a CR after "fi" is not a keyword
+# terminator. Force LF for text files regardless of editor/checkout OS.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
