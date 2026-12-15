@@ -23,52 +23,26 @@
       <property name="position" type="string" value="p=10;x=0;y=0"/>
       <property name="position-locked" type="bool" value="true"/>
       <property name="size" type="uint" value="40"/>
+      <!-- One array element with all values: xfconf does NOT accumulate
+           repeated same-name property elements into an array (each one
+           overwrites the last — verified live: plugin-ids read back as
+           [16] only, panel rendered empty). -->
       <property name="plugin-ids" type="array">
         <value type="int" value="1"/>
-      </property>
-      <property name="plugin-ids" type="array">
         <value type="int" value="2"/>
-      </property>
-      <property name="plugin-ids" type="array">
         <value type="int" value="3"/>
-      </property>
-      <property name="plugin-ids" type="array">
         <value type="int" value="4"/>
-      </property>
-      <property name="plugin-ids" type="array">
         <value type="int" value="5"/>
-      </property>
-      <property name="plugin-ids" type="array">
         <value type="int" value="6"/>
-      </property>
-      <property name="plugin-ids" type="array">
         <value type="int" value="7"/>
-      </property>
-      <property name="plugin-ids" type="array">
         <value type="int" value="8"/>
-      </property>
-      <property name="plugin-ids" type="array">
         <value type="int" value="9"/>
-      </property>
-      <property name="plugin-ids" type="array">
         <value type="int" value="10"/>
-      </property>
-      <property name="plugin-ids" type="array">
         <value type="int" value="11"/>
-      </property>
-      <property name="plugin-ids" type="array">
         <value type="int" value="12"/>
-      </property>
-      <property name="plugin-ids" type="array">
         <value type="int" value="13"/>
-      </property>
-      <property name="plugin-ids" type="array">
         <value type="int" value="14"/>
-      </property>
-      <property name="plugin-ids" type="array">
         <value type="int" value="15"/>
-      </property>
-      <property name="plugin-ids" type="array">
         <value type="int" value="16"/>
       </property>
     </property>
