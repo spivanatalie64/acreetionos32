@@ -1,0 +1,1 @@
+Evidence: QEMU screendumps 02-greeter.png/05-desktop-settled.png show tty1 getty, then root shell after typing at getty. sfs-list.txt of build-84 ISO: multi-user.target.wants has NetworkManager/sshd/chronyd but no lightdm.service and no display-manager.service anywhere; graphical.target units shows Wants=display-manager.service.
