@@ -1,0 +1,1 @@
+Evidence: run16 fg panel log — plugins load on manual restart (notification/power wrappers), run15 session panel empty strip at full height after live autohide=0. User-channel file in run10 VM showed xfconfd had written empty plugin-ids skeleton. Desktop filename verified against extracted xfce4-settings pkg (xfce-settings-manager.desktop + xfce4-settings-manager binary).
