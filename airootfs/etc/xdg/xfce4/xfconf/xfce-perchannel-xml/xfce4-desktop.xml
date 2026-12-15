@@ -150,7 +150,8 @@
     </property>
   </property>
   <property name="desktop-icons" type="empty">
-    <property name="style" type="int" value="1"/>
+    <!-- style 2 = show icons (verified live in QEMU; 1 shows nothing) -->
+    <property name="style" type="int" value="2"/>
     <property name="icon-size" type="int" value="48"/>
     <property name="single-click" type="bool" value="false"/>
     <property name="show-thumbnails" type="bool" value="true"/>
