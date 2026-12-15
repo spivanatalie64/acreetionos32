@@ -40,6 +40,9 @@ xfce4-appfinder
 xfce4-taskmanager
 ristretto
 xfce4-pulseaudio-plugin
+# Panel mount plugin: removable-drive eject/menu parity with the
+# Cinnamon removable-drives applet (see xfce4-panel.xml).
+xfce4-mount-plugin
 # Thunar does not depend on these itself; without them trash, volumes and
 # remote shares in the file manager do nothing.
 gvfs
@@ -86,3 +89,8 @@ lightdm
 lightdm-gtk-greeter
 adwaita-icon-theme
 gnu-free-fonts
+# Look matched to the Cinnamon session (issue #14): Arc-Dark is the
+# closest dark theme available for i686 to CBlack; Noto Sans is the
+# font Cinnamon uses by default.
+arc-gtk-theme
+noto-fonts

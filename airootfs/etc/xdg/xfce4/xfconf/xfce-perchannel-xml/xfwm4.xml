@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  XFWM4 defaults matched to the Cinnamon/Muffin live session: dark
+  Arc-Dark decorations (closest to CBlack on i686), window buttons
+  right-aligned min/max/close like Mint, windows placed center,
+  compositing with shadows and zoom animation (Muffin equivalents),
+  Alt-Tab window previews, 2 workspaces, never wrap windows away.
+  Property names/types from xfwm4 src/settings.c property table.
+-->
+<channel name="xfwm4" version="1.0">
+  <property name="general" type="empty">
+    <property name="theme" type="string" value="Arc-Dark"/>
+    <property name="button_layout" type="string" value="|HMC"/>
+    <property name="workspace_count" type="int" value="2"/>
+    <property name="use_compositing" type="bool" value="true"/>
+    <property name="zoom_desktop" type="bool" value="true"/>
+    <property name="shadow_opacity" type="int" value="50"/>
+    <property name="click_to_focus" type="bool" value="true"/>
+    <property name="focus_new" type="bool" value="true"/>
+    <property name="placement_mode" type="string" value="center"/>
+    <property name="cycle_preview" type="bool" value="true"/>
+    <property name="wrap_windows" type="bool" value="false"/>
+  </property>
+</channel>
