@@ -45,6 +45,14 @@ for svc in NetworkManager.service sshd.service choose-mirror.service \
     systemctl enable "$svc" || true
   fi
 done
+# LightDM must be enabled as the display manager: graphical.target
+# wants display-manager.service, and without this enablement the image
+# boots to a tty getty with no graphical session at all (found by QEMU
+# boot test; the loop above never included lightdm). Do not swallow
+# failure here — a broken display manager must fail the build loudly.
+if [ -e /usr/lib/systemd/system/lightdm.service ]; then
+  systemctl enable lightdm.service
+fi
 passwd -d root
 cat > /etc/hosts <<- 'HOSTS_EOF'
 127.0.0.1   localhost
