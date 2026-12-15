@@ -8,6 +8,10 @@
   (xapp-status, printers, keyboard layout, favorites menu, desklets)
   are covered by launchers/systray where possible — see issue #14.
   Format is xfce4-panel configver 2 (/panels/panel-1/plugin-ids).
+  A copy of this file also ships as root's user-channel config
+  (airootfs/root/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml):
+  the session-start panel can race xfconfd's system-defaults load and
+  come up with zero plugins. Keep the two copies in sync.
   Plugin nodes carry their type as the node VALUE (panel reads
   get_string("/plugins/plugin-%d")); plugin settings are children.
 -->
@@ -85,7 +89,7 @@
     </property>
     <property name="plugin-7" type="string" value="launcher">
       <property name="items" type="array">
-        <value type="string" value="/usr/share/applications/xfce4-settings-manager.desktop"/>
+        <value type="string" value="/usr/share/applications/xfce-settings-manager.desktop"/>
       </property>
     </property>
     <property name="plugin-8" type="string" value="separator">
