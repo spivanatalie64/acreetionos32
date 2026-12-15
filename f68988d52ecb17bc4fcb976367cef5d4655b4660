@@ -1,0 +1,1 @@
+Evidence: run 49512790865 log lists exactly 3 conflicts (libxfce4ui keyboard-shortcuts, thunar uca, xfce4-settings xsettings) and no others. Install-lines simulated against a fake rootfs locally: files land at final paths with correct content, staging dir removed. Upload gate from f4cdcbc correctly reported this run red-monochrome (no ISO) instead of false-green.
