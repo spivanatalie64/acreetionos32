@@ -65,7 +65,19 @@ fi
 # 2.18.4 — remove the staged files and this block when that happens.
 _fc_ver="$(pacman -Q fontconfig 2>/dev/null | awk '{print $2}')"
 if [ -n "$_fc_ver" ] && [ "$(vercmp "$_fc_ver" "2:2.18.4-1.0")" -lt 0 ]; then
+  # pacstrap no longer copies the host keyring into the target (modern
+  # archiso leaves keyring creation to pacman-init.service at first
+  # boot), so initialise and populate here or pacman -U has no keyring
+  # to verify with ("Public keyring not found" — run 49523836817).
+  pacman-key --init
+  pacman-key --populate archlinux32 archlinux
   pacman -U --noconfirm "/root/fontconfig-2:2.18.4-1.0-i686.pkg.tar.zst"
+  # The gtk/pixbuf loader caches were generated during pacstrap with
+  # the broken fontconfig and failed; regenerate them now that the
+  # fixed library is in place (svg pixbuf loader may still lag on
+  # libxml2 — cache generation tolerates missing loaders).
+  gtk-query-immodules-3.0 --update-cache || true
+  gdk-pixbuf-query-loaders --update-cache || true
 fi
 rm -f "/root/fontconfig-2:2.18.4-1.0-i686.pkg.tar.zst" \
       "/root/fontconfig-2:2.18.4-1.0-i686.pkg.tar.zst.sig"
