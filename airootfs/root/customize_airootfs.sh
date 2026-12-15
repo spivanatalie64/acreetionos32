@@ -53,6 +53,15 @@ done
 if [ -e /usr/lib/systemd/system/lightdm.service ]; then
   systemctl enable lightdm.service
 fi
+# Autologin for the live root session (10-desktop.conf sets
+# autologin-user=root): lightdm-autologin's pam_succeed_if requires
+# membership in the autologin group, which Arch's lightdm package does
+# not create — without this, autologin falls through to pam_unix and
+# the empty root password is rejected (no nullok in system-login).
+# Found by QEMU boot test: greeter accepted "root" then bounced the
+# empty password back to the username prompt.
+groupadd -f autologin
+usermod -aG autologin root
 # Work around the fontconfig/pango mismatch in stable Arch Linux 32:
 # stable fontconfig is 2.14.1 (2022) and lacks
 # FcConfigSetDefaultSubstitute, which current pango needs — every GTK
