@@ -25,6 +25,20 @@ Server = https://mirror.datacenter.by/pub/archlinux32/$arch/$repo
 Server = https://mirror.juniorjpdj.pl/archlinux32/$arch/$repo
 Server = https://mirror.yandex.ru/archlinux32/$arch/$repo
 MIRRORLIST_EOF
+# XFCE defaults that sit at package-owned paths (xsettings.xml from
+# xfce4-settings, xfce4-keyboard-shortcuts.xml from libxfce4ui, uca.xml
+# from thunar) cannot ship in the overlay at their final location:
+# mkarchiso copies airootfs BEFORE pacstrap, and pacman aborts the whole
+# transaction on "exists in filesystem" conflicts. They are staged in
+# /root/xfce-defaults and copied over the package versions here, after
+# pacstrap has installed them. The other channel XMLs ship in place —
+# no package owns those paths.
+install -D -m 0644 /root/xfce-defaults/xsettings.xml \
+  /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml
+install -D -m 0644 /root/xfce-defaults/xfce4-keyboard-shortcuts.xml \
+  /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml
+install -D -m 0644 /root/xfce-defaults/uca.xml /etc/xdg/Thunar/uca.xml
+rm -rf /root/xfce-defaults
 for svc in NetworkManager.service sshd.service choose-mirror.service \
            pacman-init.service reflector.service chronyd.service; do
   if [ -e "/usr/lib/systemd/system/$svc" ] || [ -e "/etc/systemd/system/$svc" ]; then
