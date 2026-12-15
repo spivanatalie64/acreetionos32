@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=AcreetionOS Panel Fixup
+Comment=Restart xfce4-panel once xfconfd has loaded the panel config (startup race workaround, see acreetion-panel-restart.sh)
+Exec=/usr/local/bin/acreetion-panel-restart.sh
+Terminal=false
+NoDisplay=true
+OnlyShowIn=XFCE;
