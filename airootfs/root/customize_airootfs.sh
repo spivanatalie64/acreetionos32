@@ -71,7 +71,11 @@ if [ -n "$_fc_ver" ] && [ "$(vercmp "$_fc_ver" "2:2.18.4-1.0")" -lt 0 ]; then
   # to verify with ("Public keyring not found" — run 49523836817).
   pacman-key --init
   pacman-key --populate archlinux32 archlinux
-  pacman -U --noconfirm "/root/fontconfig-2:2.18.4-1.0-i686.pkg.tar.zst"
+  # In-chroot pacman resolves Architecture=auto from the build kernel's
+  # uname (x86_64) and rejects i686 packages as invalid architecture —
+  # pin i686 in a scratch config for this local install only.
+  sed 's/^Architecture.*/Architecture = i686/' /etc/pacman.conf > /tmp/i686-pacman.conf
+  pacman --config /tmp/i686-pacman.conf -U --noconfirm "/root/fontconfig-2:2.18.4-1.0-i686.pkg.tar.zst"
   # The gtk/pixbuf loader caches were generated during pacstrap with
   # the broken fontconfig and failed; regenerate them now that the
   # fixed library is in place (svg pixbuf loader may still lag on
