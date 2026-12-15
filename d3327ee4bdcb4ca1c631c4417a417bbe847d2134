@@ -1,0 +1,1 @@
+Evidence: run 49526372738 log — pacman-key --init/--populate succeed in chroot (10 keys locally signed), then 'failed to prepare transaction (package architecture is not valid)' at the -U line, aborting customize under set -e. Scratch-conf approach mirrors how mkarchiso/pacstrap already handle foreign-arch installs with an explicit Architecture.
