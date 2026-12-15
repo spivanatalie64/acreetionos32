@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Terminal font matched to the desktop font choice (Noto Sans Mono).
+  Colour scheme intentionally left at xfce4-terminal defaults; the
+  Cinnamon terminal (gnome-terminal) used the system theme there too.
+-->
+<channel name="xfce4-terminal" version="1.0">
+  <property name="preferences" type="empty">
+    <property name="font-use-system" type="bool" value="false"/>
+    <property name="font-name" type="string" value="Noto Sans Mono 11"/>
+  </property>
+</channel>

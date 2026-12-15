@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Trimmed from the uca.xml shipped in the thunar package (same single
+  "Open Terminal Here" action, without the 60-language name/description
+  lists) so the right-click terminal action matches Nemo behaviour.
+-->
+<actions>
+  <action>
+    <icon>utilities-terminal</icon>
+    <name>Open Terminal Here</name>
+    <unique-id>1786000000001</unique-id>
+    <command>exo-open --working-directory %f --launch TerminalEmulator</command>
+    <description>Open a terminal in this directory</description>
+    <startup-notify/>
+    <directories/>
+  </action>
+</actions>

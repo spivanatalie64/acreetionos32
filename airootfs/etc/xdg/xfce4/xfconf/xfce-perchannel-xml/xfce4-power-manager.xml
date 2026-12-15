@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Live-session power behaviour matched to Cinnamon settings
+  (idle-delay 0, sleep-display-ac 0): display never blanks via DPMS
+  and the machine never auto-sleeps on inactivity. Mode 0 = none.
+-->
+<channel name="xfce4-power-manager" version="1.0">
+  <property name="general" type="empty">
+    <property name="dpms-enabled" type="bool" value="false"/>
+    <property name="dpms-on-ac-sleep" type="uint" value="0"/>
+    <property name="dpms-on-battery-sleep" type="uint" value="0"/>
+    <property name="inactivity-sleep-mode-on-ac" type="int" value="0"/>
+    <property name="inactivity-sleep-mode-on-battery" type="int" value="0"/>
+  </property>
+</channel>

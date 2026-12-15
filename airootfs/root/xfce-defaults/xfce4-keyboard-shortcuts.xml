@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Custom shortcuts matched to Cinnamon habits: Super opens the app
+  search (xfce4-appfinder; no whisker menu exists for i686),
+  Ctrl+Alt+T terminal, PrintScreen screenshots. Workspace/digital
+  shortcuts are xfwm4 built-in defaults and intentionally not
+  overridden here.
+-->
+<channel name="xfce4-keyboard-shortcuts" version="1.0">
+  <property name="commands" type="empty">
+    <property name="custom" type="empty">
+      <property name="&lt;Super_L&gt;" type="string" value="xfce4-appfinder"/>
+      <property name="&lt;Alt&gt;F2" type="string" value="xfce4-appfinder"/>
+      <property name="&lt;Control&gt;&lt;Alt&gt;t" type="string" value="xfce4-terminal"/>
+      <property name="Print" type="string" value="xfce4-screenshooter -f"/>
+      <property name="&lt;Shift&gt;Print" type="string" value="xfce4-screenshooter"/>
+    </property>
+  </property>
+</channel>
