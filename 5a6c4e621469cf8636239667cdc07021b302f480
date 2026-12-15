@@ -1,0 +1,1 @@
+Evidence: run 49511867027 log (sync ok, target not found, 25s job). Local recheck same morning: fresh core.db contains archlinux32-keyring-20261210-1.1 and fakeroot bootstrap download succeeds. Transient mirror inconsistency is the working hypothesis; retry loop is the proportionate fix rather than pinning to one mirror.
