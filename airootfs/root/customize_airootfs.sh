@@ -53,6 +53,22 @@ done
 if [ -e /usr/lib/systemd/system/lightdm.service ]; then
   systemctl enable lightdm.service
 fi
+# Work around the fontconfig/pango mismatch in stable Arch Linux 32:
+# stable fontconfig is 2.14.1 (2022) and lacks
+# FcConfigSetDefaultSubstitute, which current pango needs — every GTK
+# app dies with a symbol lookup error (lightdm-gtk-greeter exited 127,
+# LightDM restart-looped to a black screen; found by QEMU boot test).
+# A fixed fontconfig 2.18.4 build exists in extra-staging but is not
+# promoted yet. The staged copy in /root (sha256 checked against the
+# staging repo DB and GPG-verified when imported) replaces the stable
+# one here; this becomes a no-op once stable fontconfig reaches
+# 2.18.4 — remove the staged files and this block when that happens.
+_fc_ver="$(pacman -Q fontconfig 2>/dev/null | awk '{print $2}')"
+if [ -n "$_fc_ver" ] && [ "$(vercmp "$_fc_ver" "2:2.18.4-1.0")" -lt 0 ]; then
+  pacman -U --noconfirm "/root/fontconfig-2:2.18.4-1.0-i686.pkg.tar.zst"
+fi
+rm -f "/root/fontconfig-2:2.18.4-1.0-i686.pkg.tar.zst" \
+      "/root/fontconfig-2:2.18.4-1.0-i686.pkg.tar.zst.sig"
 passwd -d root
 cat > /etc/hosts <<- 'HOSTS_EOF'
 127.0.0.1   localhost
