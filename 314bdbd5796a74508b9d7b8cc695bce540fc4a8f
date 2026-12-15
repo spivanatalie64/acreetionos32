@@ -1,0 +1,1 @@
+Evidence: run20 .xsession-errors session warning Permission denied for the autostart script; diag9-02 screendump after manual --restart shows complete panel. profiledef file_permissions is applied by mkarchiso _make_custom_airootfs via chown/chmod on the listed paths in the pacstrap dir.
