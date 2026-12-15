@@ -1,0 +1,1 @@
+Evidence: run 49529428889 log — keyring init/populate ok, -U loading/integrity/file-conflict checks ok, dies at disk-space check. arch-chroot bind-mounts API filesystems but the root dir itself is not a mountpoint, which is what CheckSpace walks /proc/mounts to find.
