@@ -73,8 +73,13 @@ if [ -n "$_fc_ver" ] && [ "$(vercmp "$_fc_ver" "2:2.18.4-1.0")" -lt 0 ]; then
   pacman-key --populate archlinux32 archlinux
   # In-chroot pacman resolves Architecture=auto from the build kernel's
   # uname (x86_64) and rejects i686 packages as invalid architecture —
-  # pin i686 in a scratch config for this local install only.
-  sed 's/^Architecture.*/Architecture = i686/' /etc/pacman.conf > /tmp/i686-pacman.conf
+  # pin i686 in a scratch config for this local install only. Also drop
+  # CheckSpace there: the chroot root is not a mountpoint, so pacman
+  # cannot determine its mount point and aborts ("could not determine
+  # root mount point /" — run 49529428889). Disk space for one local
+  # package mid-build is not a meaningful check anyway.
+  sed -e 's/^Architecture.*/Architecture = i686/' -e '/^CheckSpace/d' \
+    /etc/pacman.conf > /tmp/i686-pacman.conf
   pacman --config /tmp/i686-pacman.conf -U --noconfirm "/root/fontconfig-2:2.18.4-1.0-i686.pkg.tar.zst"
   # The gtk/pixbuf loader caches were generated during pacstrap with
   # the broken fontconfig and failed; regenerate them now that the
