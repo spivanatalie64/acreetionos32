@@ -44,7 +44,15 @@ jobs:
           # was unreachable from the runner in run 49370636974. The
           # profile pacman.conf keeps Required for the actual build.
           sed 's/^SigLevel = Required.*/SigLevel = Never DatabaseOptional/' pacman.conf > /tmp/bootstrap-pacman.conf
-          pacman --config /tmp/bootstrap-pacman.conf -Sy --noconfirm archlinux32-keyring
+          # Mirrors mid-sync can serve inconsistent repo DBs (run
+          # 49511867027: syncs fine, then "target not found"). Retry
+          # with a forced re-sync before giving up.
+          for attempt in 1 2 3; do
+            pacman --config /tmp/bootstrap-pacman.conf -Syy --noconfirm archlinux32-keyring && break
+            echo "keyring bootstrap attempt ${attempt} failed; retrying in 20s..." >&2
+            sleep 20
+          done
+          pacman -Q archlinux32-keyring
           pacman-key --populate archlinux32
       - name: Build ISO
         run: |
