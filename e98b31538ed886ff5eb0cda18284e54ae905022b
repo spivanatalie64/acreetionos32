@@ -1,0 +1,1 @@
+Evidence: run7 screendumps show empty 40px panel strip; run8 serial xfconf-query -c xfce4-panel -lv shows /panels/panel-1/plugin-ids [16] while plugin-1..16 definitions all present and correct. xfce4-panel/xfdesktop/xfwm4 processes alive, no errors in .xsession-errors. Desktop-icons absence and Super_L shortcut still under investigation via live xfconf experiments next boot.
